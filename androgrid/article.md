@@ -111,6 +111,12 @@ Direct Wi-Fi connectivity between the Android worker and the orchestrator was re
 
 This run therefore does not validate fully wireless onboarding or cellular operation. The network-path description comes from the recorded setup; the dashboard's Wi-Fi label alone does not establish the route of a particular connection.
 
+> **Update (2026-11-28): Wi-Fi onboarding work for alpha.6**
+>
+> After this USB-assisted benchmark, I continued working on direct Wi-Fi onboarding in Issue #30. The alpha.6 candidate adds host firewall setup, direct endpoint hints, durable admission records, and a bounded Android reachability check with manual fallback.
+>
+> A separate historical Pixel 8 record reports 79 requests, no reported errors, and no active USB reverse tunnels. I keep that result separate from the 76-request run discussed here. Qualification of the current alpha.6 candidate remains pending until its build artifacts, installed versions, and hardware-run evidence are linked. See the [measurement notes](evidence/) for the recorded values and their limits.
+
 ### What the run reported
 
 | Measurement | Recorded value |

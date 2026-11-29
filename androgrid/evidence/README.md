@@ -10,6 +10,7 @@ The operator's recorded setup describes USB reverse forwarding for cluster coord
 
 - [Sanitized execution-log excerpt](execution.txt), preserving the original report's values.
 - [Windows USB lab setup](windows-usb-lab.md), with review references and commands.
+- [Historical alpha.6 wireless-run summary](results-alpha6-wireless.json), separate from current-candidate qualification.
 - [6-second illustrative workflow](../figures/03-workflow.gif), with a [static alternative](../figures/03-workflow-static.png).
 
 The phone screenshots in the walkthrough come from the retained experiment captures. The dashboard screenshot was captured later while it still held the completed task. They do not demonstrate a new run of the reader lab. Notification bars, worker identifiers, and task identifiers are masked; no enrollment QR or pairing token is published.
@@ -29,6 +30,10 @@ The implementation was checked against backend commit `53ab5e51c581358acf822cf2c
 ## Limits
 
 The experiment contains 76 requests from 1 phone. It does not establish maximum throughput, multi-device scaling, wireless enrollment, cellular energy behavior, memory-leak freedom, sustained thermal behavior, or a comparative cost/performance advantage. Latency percentiles describe this small sample only; no cause is assigned to outliers.
+
+### Historical wireless-run summary and candidate status
+
+A separate record dated 2026-11-28 reports a Pixel 8 running alpha.6 completing 79 HTTP requests with no reported errors and no active USB reverse tunnels. The [sanitized summary](results-alpha6-wireless.json) preserves those reported values. It does not identify the exact build artifacts installed for the current candidate, so I do not treat it as current-candidate Gate L-02 sign-off. That qualification remains pending attributable build, installation, and hardware-run evidence.
 
 For a repeatable performance comparison, record the exact backend/APK/workload identities and hashes, use a controlled target with permission, repeat runs, and preserve workload inputs and outputs. Verify returned output against an independent expectation. Keep originals outside the public publication package when they contain credentials or device identifiers.
 

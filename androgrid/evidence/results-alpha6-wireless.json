@@ -1,5 +1,5 @@
 {
-  "description": "Selected literal values from 1 recorded HTTP workload executed on physical hardware over 100% wireless Wi-Fi LAN with zero USB reverse tunnels. Identifiers and target URL omitted.",
+  "description": "Historical alpha.6 wireless-run summary. These reported values do not establish qualification of the current candidate.",
   "recorded_date": "2026-11-28",
   "device": {
     "model": "Google Pixel 8",
@@ -49,9 +49,12 @@
     "execution_duration_ms": 15197
   },
   "provenance": {
+    "record_scope": "historical_run",
+    "candidate_gate_l02_status": "pending",
+    "current_candidate_build_attribution": "not established by this summary",
     "qualification_gate": "Gate L-02",
     "target_issue": "Issue #30",
     "reverse_tunnels_active": 0,
-    "notes": "Verified on physical Google Pixel 8 over physical Wi-Fi LAN (SSID Rozenteam5). Zero adb reverse tunnels active throughout enrollment and execution."
+    "notes": "The historical record reports no active USB reverse tunnels during enrollment and execution. This public summary does not include the source/build/install evidence needed to qualify the current candidate."
   }
 }

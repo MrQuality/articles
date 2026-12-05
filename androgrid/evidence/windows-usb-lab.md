@@ -1,5 +1,7 @@
 # Windows USB lab setup
 
+**Historical alpha.5 USB reader lab.** For current Android onboarding, see the [Android worker guide](https://ligature-platform.github.io/androgrid-android/worker-guide.html).
+
 This is a source-reviewed setup for the article's operator walkthrough. The CLI flags were checked against `androgrid-cli 0.0.1-alpha.5`. A fresh host installation and QR enrollment through this configuration have not been verified end to end. The recorded HTTP experiment used an already configured worker; it is not evidence of a clean-install pass for this guide.
 
 ## Prerequisites

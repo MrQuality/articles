@@ -12,6 +12,8 @@ I began building AndroGrid to explore those problems. From the outset, I wanted 
 
 AndroGrid is now an **open-source alpha**. This article introduces the platform, shows a small demonstration, and explains where I want to take it next.
 
+**Current developer alpha.** Start with the [Android alpha.7 release](https://github.com/ligature-platform/androgrid-android/releases/tag/v0.0.1-alpha.7) and [worker guide](https://ligature-platform.github.io/androgrid-android/worker-guide.html). The [native setup guide](https://ligature-platform.github.io/androgrid-backend/getting_started/alpha_start_here.html) covers the Windows backend and CLI, the HTTP WASI example, and download verification. Use the [alpha feedback form](https://github.com/ligature-platform/androgrid-android/issues/new?template=alpha-feedback.yml) to report an onboarding or runtime problem.
+
 ![Introducing AndroGrid, an alpha project for Android compute workers.](figures/00-cover.png)
 
 ## What AndroGrid does
@@ -143,6 +145,8 @@ The result establishes a useful milestone: a workload reached a physical Android
 The [sanitized results and measurement notes](evidence/) accompany this article, including a [sanitized execution-log excerpt](evidence/execution.txt). For meaningful load experiments, use a target you own or have permission to test. A controlled endpoint and repeated runs are the next steps toward useful comparisons.
 
 ## Walkthrough: send a task and inspect the result
+
+**Historical alpha.5 USB reader lab.** The walkthrough below preserves the original USB-assisted setup.
 
 Here is the operator workflow for a small HTTP experiment. The commands use **PowerShell on Windows**, an alpha.5-compatible control plane and worker, and the same USB coordination approach described above. They are a reader lab, not a replay of the recorded run. The command flags were checked against the alpha.5 CLI; a fresh installation of this walkthrough has not been verified end to end.
 

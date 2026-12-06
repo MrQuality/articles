@@ -12,7 +12,7 @@ I began building AndroGrid to explore those problems. From the outset, I wanted 
 
 AndroGrid is now an **open-source alpha**. This article introduces the platform, shows a small demonstration, and explains where I want to take it next.
 
-**Update, 5 December 2026.** Android alpha.7 is in preparation. See [Android releases](https://github.com/ligature-platform/androgrid-android/releases) for published downloads and the [worker guide](https://ligature-platform.github.io/androgrid-android/worker-guide.html) for onboarding.
+**Current developer alpha.** Start with the [Android alpha.7 release](https://github.com/ligature-platform/androgrid-android/releases/tag/v0.0.1-alpha.7) and [worker guide](https://ligature-platform.github.io/androgrid-android/worker-guide.html). The [native setup guide](https://ligature-platform.github.io/androgrid-backend/getting_started/alpha_start_here.html) covers the Windows backend and CLI, the HTTP WASI example, and download verification. Use the [alpha feedback form](https://github.com/ligature-platform/androgrid-android/issues/new?template=alpha-feedback.yml) to report an onboarding or runtime problem.
 
 ![Introducing AndroGrid, an alpha project for Android compute workers.](figures/00-cover.png)
 

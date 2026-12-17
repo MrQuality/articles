@@ -196,3 +196,11 @@
     .prose h2 { break-after:avoid; }
   }
 }
+
+.profile-intro { margin-bottom:3rem; }
+.profile-intro h1 { margin-bottom:1.5rem; }
+.profile-intro p:last-child { max-width:55ch; font:1.25rem/1.55 var(--serif); }
+.recognition { border-left:3px solid var(--accent); padding:.5rem 1.2rem; margin:1rem 0 1.5rem; }
+.about-layout .prose h2:first-child { margin-top:0; }
+.by-nir { margin:3rem 0 2rem; border-top:1px solid var(--line); padding-top:1.4rem; line-height:1.6; }
+.by-nir a,.about-label a { color:var(--accent); text-decoration:underline; text-underline-offset:.2em; }

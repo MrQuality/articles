@@ -1,13 +1,26 @@
 <main id="main" class="wrap about-page">
-  <header class="about-heading"><p class="eyebrow">The person behind the writing</p><h1>I’m Nir Rozen.<br><em>I like to understand<br>how things hold up.</em></h1></header>
-  <div class="about-layout"><p class="about-label">Systems, performance<br>&amp; quality engineering</p><div class="prose">
-    <p>My background is in systems, performance, scale, and quality engineering, with hands-on work around Kubernetes, OpenShift, virtualization, and automation.</p>
-    <p>I’m interested in what happens between a promising design and a system people can depend on: the assumptions, the bottlenecks, the failure modes, and the evidence that tells us whether something actually works.</p>
-    <h2>What I write about</h2>
-    <p>This is my home for technical essays and engineering explorations. Some start with a practical problem. Others ask where software engineering might go next. When an idea can be tested, I want the models, experiments, and limitations to be part of the story.</p>
-    <p>Generation VII is the first publication here. It explores how autonomous agents might evolve software under independently enforced constraints, and where that proposal still needs evidence.</p>
-    <h2>An open conversation</h2>
-    <p>I welcome careful criticism, counterexamples, and alternative designs. Useful engineering ideas should survive scrutiny.</p>
-    <p><a href="https://github.com/MrQuality">Find me on GitHub</a> or <a href="./#publications">read the publications</a>.</p>
-  </div></div>
+  <header class="about-heading profile-intro">
+    <p class="eyebrow">The person behind the writing</p>
+    <h1>I’m Nir Rozen.<br><em>I like to understand<br>how things hold up.</em></h1>
+    <p>I’m a systems engineer and engineering leader based in Israel. I work on distributed systems, virtualization and embedded software, and I contribute to Zephyr RTOS.</p>
+  </header>
+  <div class="about-layout">
+    <aside class="about-label"><strong>Find me online</strong><p><a href="https://github.com/MrQuality">GitHub</a> · <a href="https://www.linkedin.com/in/nirrozen/">LinkedIn</a></p></aside>
+    <div class="prose">
+      <h2>How I think</h2>
+      <p>One phone can teach you a lot about a distributed system. It can tell you whether a worker receives a job, runs it and returns a result. It can’t tell you what happens when a hundred phones drop off the network at once.</p>
+      <p>That gap between what I’ve seen and what I’m willing to claim is where most of my writing starts.</p>
+      <h2>What I build</h2>
+      <p>I’m building <a href="./androgrid/">AndroGrid</a> to put real Android devices to work as distributed computing workers. My first experiment used a single phone to generate HTTP traffic. I wrote up the setup and the limits of what I could learn from that run.</p>
+      <h2>Open source</h2>
+      <div class="recognition"><strong>Zephyr Technical Contributor</strong><br>The Linux Foundation · <a href="https://www.credly.com/badges/10cdfc36-7aa9-4434-907c-689ac1dd491a/linked_in?t=tq15fw">Verify on Credly</a></div>
+      <p>In Zephyr’s JSON parser, I worked on a deceptively small question. When a string contains an escape sequence, where should the parser decode it, and how do we know it happens exactly once?</p>
+      <p><a href="https://github.com/zephyrproject-rtos/zephyr/pull/128396">Read the code review</a> · <a href="https://github.com/zephyrproject-rtos/zephyr/pulls?q=is%3Apr+author%3AMrQuality">All my Zephyr pull requests</a></p>
+      <h2>What I’m exploring</h2>
+      <p>When a software agent writes code, who decides whether the result is correct? In <a href="./generation-vii/">Generation VII</a>, I explore what happens when we give that responsibility to a separate system.</p>
+      <h2>Beyond engineering</h2>
+      <p>I also write and produce music. Some of my earlier work went out under the name RedFactor.</p>
+      <p>If you’ve tried one of my experiments or spotted something I missed, I’d love to hear about it on <a href="https://github.com/MrQuality">GitHub</a> or <a href="https://www.linkedin.com/in/nirrozen/">LinkedIn</a>.</p>
+    </div>
+  </div>
 </main>

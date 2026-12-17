@@ -130,7 +130,7 @@ In my initial local run, with the tests in place and the backend still leaving k
 
 During review we consolidated the keepalive checks into [one IPv4 test configuration](https://github.com/zephyrproject-rtos/zephyr/blob/1806ef86003089850b6e460fd17d7313c132cb5d/tests/subsys/shell/shell_backend_telnet/tests.yaml). The loopback driver starts with packet delivery enabled, so the idle test can run in the same build as the packet-loss test. The test restores delivery after introducing the loss.
 
-My [local results and reproduction notes](evidence/index.html) distinguish the earlier test configurations from the merged suite. I did not verify the implementation locally on physical hardware or with offloaded socket providers.
+With keepalive configured, [all 37 tests passed across 6 configurations](evidence/) in my local run before we consolidated the suite. I did not verify the implementation locally on physical hardware or with offloaded socket providers.
 
 ## What would I measure?
 

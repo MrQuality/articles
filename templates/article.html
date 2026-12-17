@@ -4,9 +4,9 @@
     <p class="eyebrow">{{type}} <span aria-hidden="true">/</span> Free to read</p>
     <h1>{{article_title}}<span>{{subtitle}}</span></h1>
     <p class="article-deck">{{deck}}</p>
-    <div class="article-meta"><a href="../about.html">Nir Rozen</a><span aria-hidden="true">·</span><time datetime="{{published}}">{{date}}</time><span aria-hidden="true">·</span><span>{{minutes}} min read</span></div>
+    <div class="article-meta"><a href="../about.html">Nir Rozen</a><span aria-hidden="true">·</span>{{date_label}}<span aria-hidden="true">·</span><span>{{minutes}} min read</span></div>
     <ul class="topic-list" aria-label="Topics">{{topics}}</ul>
-    <nav class="article-resources" aria-label="Article resources">{{resources}}<a href="https://github.com/MrQuality/articles/tree/main/{{slug}}">Files on GitHub</a><button class="copy-link" type="button" hidden>Copy article link</button><span class="copy-status" role="status"></span></nav>
+    <nav class="article-resources" aria-label="Article resources">{{resources}}{{repository_link}}<button class="copy-link" type="button" hidden>Copy article link</button><span class="copy-status" role="status"></span></nav>
   </header>
   <div class="reading-layout">
     <aside class="contents-panel"><details open><summary>In this article</summary><nav aria-label="Table of contents"><ol>{{toc}}</ol></nav></details></aside>

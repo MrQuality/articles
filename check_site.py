@@ -40,7 +40,7 @@ def check():
             raise ValueError(f"Stale generated file: {name}; run python build.py")
     config = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
     paths = list(ROOT.glob("*.html"))
-    for publication in config["publications"]:
+    for publication in config["publications"] + config.get("drafts", []):
         paths.extend((ROOT / publication["slug"]).rglob("*.html"))
     pages = {path.resolve(): Page(path.read_text(encoding="utf-8")) for path in paths}
     for path, page in pages.items():

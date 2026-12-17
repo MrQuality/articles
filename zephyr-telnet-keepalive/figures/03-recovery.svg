@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="400" viewBox="0 0 560 400" role="img" aria-labelledby="title">
+<title id="title">Silent loss test with client A kept open until client B delivers data</title>
+<rect width="560" height="400" fill="#f5f8f4"/>
+<g font-family="Arial, sans-serif" font-size="20" fill="#203b34" text-anchor="middle">
+<rect x="12" y="14" width="116" height="42" rx="7" fill="#d9ede4"/>
+<text x="70" y="42" fill="#116653" font-size="20" font-weight="700">Client A</text>
+<path d="M70 56V375" stroke="#a7bcb2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<rect x="222" y="14" width="116" height="42" rx="7" fill="#d9ede4"/>
+<text x="280" y="42" fill="#116653" font-size="20" font-weight="700">Shell</text>
+<path d="M280 56V375" stroke="#a7bcb2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<rect x="432" y="14" width="116" height="42" rx="7" fill="#d9ede4"/>
+<text x="490" y="42" fill="#116653" font-size="20" font-weight="700">Client B</text>
+<path d="M490 56V375" stroke="#a7bcb2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="175" y="84" fill="#203b34" font-size="20" font-weight="400">clientA</text>
+<path d="M70 96H280l-10-6m10 6l-10 6" stroke="#116653" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70" cy="96" r="6" fill="#116653"/>
+<rect x="16" y="120" width="528" height="104" rx="7" fill="#f8e4d5"/>
+<text x="280" y="148" fill="#a04321" font-size="20" font-weight="700">All loopback packets dropped</text>
+<path d="M70 121v102" stroke="#116653" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280 158v30" stroke="#a04321" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="280" cy="188" r="6" fill="#a04321"/>
+<text x="170" y="195" fill="#116653" font-size="20" font-weight="400">A still open</text>
+<text x="405" y="195" fill="#a04321" font-size="20" font-weight="700">Slot released</text>
+<rect x="129" y="237" width="302" height="34" rx="7" fill="#d9ede4"/>
+<text x="280" y="261" fill="#116653" font-size="20" font-weight="400">Packet delivery restored</text>
+<text x="385" y="298" fill="#203b34" font-size="20" font-weight="400">B connects</text>
+<path d="M490 308H280l10-6m-10 6l10 6" stroke="#116653" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="385" y="340" fill="#203b34" font-size="20" font-weight="400">clientB</text>
+<path d="M490 350H280l10-6m-10 6l10 6" stroke="#116653" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="280" cy="350" r="6" fill="#116653"/>
+<path d="M61 367l18 18m0-18l-18 18" stroke="#203b34" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="171" y="383" fill="#203b34" font-size="20" font-weight="700">A closes last</text>
+
+</g>
+</svg>

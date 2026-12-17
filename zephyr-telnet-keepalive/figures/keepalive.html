@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCP keepalive on two quiet connections</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f5f8f4; color:#203b34; font:15px/1.4 system-ui,sans-serif }
+main { max-width:760px; margin:auto; padding:16px clamp(10px,4vw,28px) }
+h1 { font:600 clamp(18px,4vw,24px) Georgia,serif; margin:0 0 6px }
+header,section,nav,footer { display:flex; align-items:center; justify-content:space-between; gap:6px }
+header { font-size:13px }
+output { font:bold 18px monospace; white-space:nowrap }
+section { --color:#116653; background:#dceee5; color:var(--color); padding:11px; margin-top:12px; border-radius:7px; flex-wrap:wrap }
+section.loss { --color:#963917; background:#f9e7da }
+section span { font-size:13px; font-weight:600 }
+.wire { display:flex; align-items:center; gap:10px; width:100%; margin:6px 0; font:600 13px monospace }
+i { height:2px; background:currentColor; position:relative; flex:1 }
+b { position:absolute; top:-5px; width:12px; height:12px; border-radius:50%; background:currentColor; transform:translateX(-50%) }
+footer { margin:14px 0 8px; font-size:13px; min-height:38px }
+input { width:100%; accent-color:#116653; cursor:pointer; margin:12px 0 0 }
+button { font:600 14px system-ui; border:1px solid #729388; color:inherit; background:white; padding:9px 12px; border-radius:5px; cursor:pointer }
+#play { background:#116653; color:white; min-width:80px }
+button:disabled { opacity:.45; cursor:default }
+@media(max-width:370px){section {font-size:13px} section span {font-size:12px} button {padding:9px} }
+</style>
+<main>
+<h1>Two quiet connections</h1>
+<header>Time since the initial segment <output id="clock"></output></header>
+<section>
+<strong>Reachable peer</strong><span id="good"></span>
+<div class="wire">Board<i><b id="reply"></b></i>Client</div>
+</section>
+<section class="loss">
+<strong>Silent loss</strong><span id="bad"></span>
+<div class="wire">Board<i><b id="probe"></b></i>Client</div>
+</section>
+<input type="range" min="0" max="45" step="0.1" value="0" aria-label="Elapsed seconds" id="seek">
+<footer id="note"></footer>
+<nav aria-label="Playback">
+<button id="play">Play</button>
+<button id="next">Next event</button>
+<button id="reset">Reset</button>
+</nav>
+<noscript>Enable JavaScript to play the animation. Figure 2 shows the same sequence.</noscript>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const play = byId('play'), seek = byId('seek'), next = byId('next');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let elapsed = 0, frame = null, previous;
+function packet(id, position) {
+  const marker = byId(id);
+  marker.hidden = reduced.matches || position < 0 || position > 1;
+  marker.style.left = Math.min(100, Math.max(0, position * 100)) + '%';
+}
+function draw(time) {
+  elapsed = Math.min(45, time);
+  seek.value = elapsed;
+  byId('clock').textContent = elapsed.toFixed(1) + ' s';
+  const count = Math.floor((elapsed - 30) / 5) + 1;
+  const phase = (elapsed - 30) % 5;
+  const done = elapsed >= 45;
+  next.disabled = done;
+  byId('good').textContent = elapsed < 30 ? 'Idle' : elapsed < 31.5 ? 'Probe 1 →' :
+    elapsed < 33 ? '← ACK' : 'Session retained';
+  byId('bad').textContent = elapsed < 30 ? 'Idle' : done ? 'Slot released' :
+    phase < 1.5 ? 'Probe ' + count + ' →' : 'No reply';
+  packet('reply', elapsed < 31.5 ? (elapsed - 30) / 1.5 : (33 - elapsed) / 1.5);
+  packet('probe', elapsed < 30 || done ? -1 : phase / 1.5);
+  byId('note').textContent = elapsed < 30 ? 'Neither user types. The first probe is due at 30 s.' :
+    done ? 'Three probes went unanswered. TCP times out and the shell releases the slot.' :
+    elapsed < 33 ? 'Both connections send a probe. Only the reachable peer acknowledges the probe.' :
+    'The ACK restarts the upper timer. The lower connection is still waiting for a reply.';
+  play.textContent = done ? 'Replay' : frame === null ? 'Play' : 'Pause';
+}
+function stop() {
+  cancelAnimationFrame(frame);
+  frame = null;
+  draw(elapsed);
+}
+function tick(now) {
+  const delta = Math.min(100, now - previous);
+  previous = now;
+  // Compress the initial idle period more than the illustrative packet travel.
+  draw(elapsed + delta * (elapsed < 30 ? 0.01 : 0.002));
+  if (elapsed >= 45) stop();
+  else frame = requestAnimationFrame(tick);
+}
+play.onclick = () => {
+  if (frame !== null) return stop();
+  if (elapsed >= 45) draw(0);
+  previous = performance.now();
+  frame = requestAnimationFrame(tick);
+};
+seek.oninput = () => { const value = seek.valueAsNumber; stop(); draw(value); };
+next.onclick = () => { stop(); draw([30,31.5,33,35,40,45].find(t => t > elapsed)); };
+byId('reset').onclick = () => { stop(); draw(0); };
+draw(0);
+</script>
+</html>

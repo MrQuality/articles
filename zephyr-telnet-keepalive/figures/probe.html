@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A TCP keepalive probe and its acknowledgment</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#203b34; background:#f5f8f4; font:15px/1.4 system-ui,sans-serif }
+main { max-width:740px; margin:auto; padding:16px clamp(10px,4vw,26px) }
+h1 { margin:0 0 14px; font:600 clamp(19px,4vw,24px) Georgia,serif }
+header,footer,nav { display:flex; justify-content:space-between; align-items:center; gap:6px }
+header div { background:#dceee5; border-radius:6px; padding:9px 4px; width:44%; text-align:center; font-size:14px }
+strong { display:block }
+code { font-size:13px }
+.path { margin:0 19%; padding:12px 0 18px; border-inline:2px dashed #adc4b9 }
+.lane { position:relative; color:#146650; text-align:center; font:bold 14px monospace; padding:7px 0 12px; border-bottom:2px solid }
+.lane + .lane { color:#34577e; margin-top:14px }
+.lane::after { content:""; position:absolute; right:0; bottom:-6px; width:8px; height:8px; border:solid; border-width:2px 2px 0 0; transform:rotate(45deg) }
+.lane + .lane::after { left:0; transform:rotate(225deg) }
+i { position:absolute; bottom:-8px; width:20px; height:14px; background:currentColor; border:2px solid #f5f8f4; border-radius:4px; transform:translateX(-50%) }
+.waiting { opacity:.4 }
+footer { border-radius:5px; background:#203b34; color:white; padding:9px 12px; font:13px monospace }
+p { margin:12px 0 0; min-height:72px; font-size:14px }
+input { display:block; width:100%; margin:5px 0 12px; accent-color:#116653; cursor:pointer }
+button { font:600 14px system-ui; border:1px solid #729388; color:inherit; background:white; padding:9px 12px; border-radius:5px; cursor:pointer }
+#play { background:#116653; color:white; min-width:80px }
+button:disabled { opacity:.45; cursor:default }
+@media(max-width:340px){header div{width:48%} button{padding:8px} footer,code{font-size:12px} }
+</style>
+<main>
+<h1>One probe, no application data</h1>
+<header>
+  <div><strong>Zephyr TCP</strong><code>Next SEQ 1000</code></div>
+  <div><strong>Client TCP</strong><code>Expects 1000</code></div>
+</header>
+<div class="path">
+  <div class="lane">SEQ 999<i hidden></i></div>
+  <div class="lane">ACK 1000<i hidden></i></div>
+</div>
+<footer><span>Telnet input</span><span>0 bytes</span></footer>
+<p id="detail" aria-live="polite">All previous bytes have been acknowledged. The client expects byte 1000.</p>
+<input type="range" min="0" max="10" value="0" step="0.01" aria-label="Probe sequence">
+<nav aria-label="Playback">
+  <button id="play">Play</button>
+  <button id="next">Next step</button>
+  <button id="reset">Reset</button>
+</nav>
+<noscript>Zephyr probes with SEQ 999. The peer replies with ACK 1000. Neither packet carries application data.</noscript>
+</main>
+<script>
+const steps = [
+  [0, 'All previous bytes have been acknowledged. The client expects byte 1000.'],
+  [2, 'The idle timer expires. Zephyr sends an empty probe one sequence number back, at 1000 − 1 = 999.'],
+  [5, '999 falls before the receive window. The client has no new bytes to deliver to Telnet.'],
+  [7, 'The client’s TCP stack replies with ACK 1000, the next byte it still expects.'],
+  [10, 'Zephyr receives the ACK and restarts the idle timer. The same shell session stays open.']
+];
+const play = document.querySelector('#play');
+const next = document.querySelector('#next');
+const slider = document.querySelector('input');
+const detail = document.querySelector('#detail');
+const lanes = document.querySelectorAll('.lane');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let frame = null, start, time = 0;
+function render(t) {
+  time = Math.min(t, 10);
+  slider.value = time;
+  const [,message] = steps.findLast(([at]) => time >= at);
+  if (detail.textContent !== message) {
+    detail.textContent = message;
+    slider.setAttribute('aria-valuetext', message);
+  }
+  lanes.forEach((lane, index) => {
+    const progress = (time - (index ? 7 : 2)) / 3;
+    lane.classList.toggle('waiting', progress < 0);
+    const packet = lane.querySelector('i');
+    packet.hidden = reduced.matches || progress < 0 || progress >= 1;
+    if (!packet.hidden) packet.style.left = (index ? 1 - progress : progress) * 100 + '%';
+  });
+  next.disabled = time === 10;
+  play.textContent = time === 10 ? 'Replay' : frame === null ? 'Play' : 'Pause';
+}
+function pause(t) {
+  cancelAnimationFrame(frame);
+  frame = null;
+  render(t);
+}
+function tick(now) {
+  const t = (now - start) / 1000;
+  if (t >= 10) return pause(10);
+  render(t);
+  frame = requestAnimationFrame(tick);
+}
+play.onclick = () => {
+  if (frame !== null) return pause(time);
+  start = performance.now() - (time === 10 ? 0 : time * 1000);
+  frame = requestAnimationFrame(tick);
+};
+next.onclick = () => pause(steps.find(([at]) => at > time)[0]);
+slider.oninput = () => pause(slider.valueAsNumber);
+document.querySelector('#reset').onclick = () => pause(0);
+render(0);
+</script>
+</html>

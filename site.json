@@ -10,6 +10,20 @@
   },
   "publications": [
     {
+      "slug": "zephyr-telnet-keepalive",
+      "title": "When a Quiet Connection Isn’t a Dead One",
+      "subtitle": "A Design Decision in Zephyr RTOS",
+      "published": "2026-12-17",
+      "description": "How TCP keepalive helps Zephyr recover its single Telnet shell session while preserving access for a reachable idle client.",
+      "topics": ["Zephyr RTOS", "TCP", "Reliability engineering"],
+      "source": "zephyr-telnet-keepalive/article.md",
+      "cover": "zephyr-telnet-keepalive/figures/00-cover.png",
+      "cover_alt": "A Zephyr RTOS board exchanges a keepalive probe and reply with an idle Telnet terminal.",
+      "evidence": "zephyr-telnet-keepalive/evidence",
+      "evidence_description": "Local native_sim results and reproduction steps for the Zephyr Telnet keepalive tests.",
+      "type": "Technical essay"
+    },
+    {
       "slug": "androgrid",
       "title": "Introducing AndroGrid",
       "subtitle": "Android Devices as Compute Workers",

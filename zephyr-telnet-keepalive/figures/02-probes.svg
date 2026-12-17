@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="348" viewBox="0 0 560 348" role="img" aria-labelledby="title">
+<title id="title">Reachable and unreachable peers after the same idle period</title>
+<rect width="560" height="348" fill="#f5f8f4"/>
+<g font-family="Arial, sans-serif" font-size="20" fill="#203b34" text-anchor="middle">
+<text x="280" y="34" fill="#203b34" font-size="20" font-weight="700">Last segment received at 0 s</text>
+<path d="M280 49v13H143v15 M280 62h137v15" stroke="#829e91" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="12" y="78" width="262" height="43" rx="7" fill="#d9ede4"/>
+<rect x="286" y="78" width="262" height="43" rx="7" fill="#f8e4d5"/>
+<text x="143" y="106" fill="#116653" font-size="20" font-weight="700">Reachable</text>
+<text x="417" y="106" fill="#a04321" font-size="20" font-weight="700">No replies</text>
+<path d="M34 144v120 M308 144v120" stroke="#a7bcb2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="308" cy="148" r="6" fill="#a04321"/>
+<text x="423" y="155" fill="#203b34" font-size="20" font-weight="400">30 s    Probe 1</text>
+<circle cx="308" cy="186" r="6" fill="#a04321"/>
+<text x="423" y="193" fill="#203b34" font-size="20" font-weight="400">35 s    Probe 2</text>
+<circle cx="308" cy="224" r="6" fill="#a04321"/>
+<text x="423" y="231" fill="#203b34" font-size="20" font-weight="400">40 s    Probe 3</text>
+<circle cx="308" cy="262" r="6" fill="#a04321"/>
+<text x="423" y="269" fill="#203b34" font-size="20" font-weight="400">45 s    Timeout</text>
+<circle cx="34" cy="148" r="6" fill="#116653"/>
+<text x="149" y="155" fill="#203b34" font-size="20" font-weight="400">30 s    Probe 1</text>
+<circle cx="34" cy="186" r="6" fill="#116653"/>
+<text x="149" y="193" fill="#203b34" font-size="20" font-weight="400">ACK received</text>
+<text x="149" y="231" fill="#116653" font-size="19" font-weight="400">Idle timer restarts</text>
+<rect x="12" y="282" width="262" height="48" rx="7" fill="#116653"/>
+<rect x="286" y="282" width="262" height="48" rx="7" fill="#a04321"/>
+<text x="143" y="313" fill="white" font-size="20" font-weight="700">Session retained</text>
+<text x="417" y="313" fill="white" font-size="20" font-weight="700">Slot released</text>
+
+</g>
+</svg>

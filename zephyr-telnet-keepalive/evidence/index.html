@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Measurement notes | When a Quiet Connection Isn’t a Dead One</title>
+  <meta name="description" content="Local native_sim results and reproduction steps for the Zephyr Telnet keepalive tests.">
+  <link rel="canonical" href="https://mrquality.github.io/articles/zephyr-telnet-keepalive/evidence/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Measurement notes | When a Quiet Connection Isn’t a Dead One">
+  <meta property="og:description" content="Local native_sim results and reproduction steps for the Zephyr Telnet keepalive tests.">
+  <meta property="og:url" content="https://mrquality.github.io/articles/zephyr-telnet-keepalive/evidence/">
+  <meta property="og:image" content="https://mrquality.github.io/articles/zephyr-telnet-keepalive/figures/00-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="Nir Rozen — Publications" href="../../feed.xml">
+  <script>try{var t=localStorage.getItem('publication-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="../../style.css?v=218452526038">
+  <script src="../../site.js?v=1" defer></script>
+
+</head>
+<body class="experiments-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="../../" aria-label="Nir Rozen, home">Nir Rozen<span>Systems &amp; software</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../#publications" >Publications</a>
+      <a href="../../about.html" >About</a>
+      <button class="theme-toggle" type="button" hidden aria-label="Switch color theme"><span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label">Theme</span></button>
+    </nav>
+  </header>
+  <main id="main" class="wrap"><header class="article-header"><a class="back-link" href="../">When a Quiet Connection Isn’t a Dead One</a><p class="eyebrow">Companion material</p></header><article class="prose experiments-prose"><h1>Zephyr Telnet keepalive verification notes</h1>
+<h2>Local development runs</h2>
+<p>I ran Twister on December 15, 2026, using Zephyr's native TCP stack on <code>native_sim</code>, Ubuntu 24.04 under WSL2, the host toolchain and GCC 13.3.0. The development build used base <code>4dc6bbf9941</code> and revision <code>765d049b1ac</code>. The signed submission <code>119ecce29b5</code> had the same Git tree.</p>
+<table>
+<thead>
+<tr>
+<th>Development run</th>
+<th>Recorded result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New tests before the backend configured keepalive</td>
+<td>33 of 37 passed. Three accepted-socket option checks failed and the silent-loss test reached its deadline with the original session still allocated.</td>
+</tr>
+<tr>
+<td>Backend configured keepalive</td>
+<td>37 of 37 passed across 6 configurations.</td>
+</tr>
+<tr>
+<td>AddressSanitizer and UndefinedBehaviorSanitizer enabled together</td>
+<td>37 of 37 passed across the same 6 configurations.</td>
+</tr>
+</tbody>
+</table>
+<p>The earlier suite included separate IPv4, IPv6, loss and disabled configurations alongside the 2 existing scenarios. The <a href="https://github.com/zephyrproject-rtos/zephyr/pull/129588">review discussion</a> explains the consolidation. The totals above apply only to the earlier suite.</p>
+<h2>Running the merged tests</h2>
+<p>Use a configured Zephyr west workspace with the <a href="https://github.com/zephyrproject-rtos/zephyr/commit/1806ef86003089850b6e460fd17d7313c132cb5d">merged revision</a> checked out. From the Zephyr repository root on a Linux host with the native simulator prerequisites installed, run</p>
+<pre><code class="language-sh">ZEPHYR_TOOLCHAIN_VARIANT=host west twister -p native_sim \
+  -T tests/subsys/shell/shell_backend_telnet \
+  -s shell.backend.telnet.keepalive -v
+</code></pre>
+<p>The <a href="https://github.com/zephyrproject-rtos/zephyr/blob/1806ef86003089850b6e460fd17d7313c132cb5d/tests/subsys/shell/shell_backend_telnet/tests.yaml">scenario</a> uses IPv4 loopback. Inspect the Twister results for <code>test_keepalive_socket_options</code>, <code>test_keepalive_idle_reachable_stays_connected</code> and <code>test_keepalive_silent_loss_recovery</code>.</p>
+<p>The loss test checks that the loopback drop counter increases. The counter does not identify individual packets. The test polls the session number every 50 ms with a 10-second deadline. It provides a functional check of recovery without a client close. Measuring probe timing would require additional instrumentation.</p>
+<p>The <a href="https://github.com/zephyrproject-rtos/zephyr/issues/127242">LPC54628 observations</a> belong to the reporter's original experiment. The local runs used neither a physical Ethernet link nor an offloaded socket provider.</p>
+</article></main>
+  <footer class="site-footer wrap">
+    <p>Independent writing by <a href="../../about.html">Nir Rozen</a>.</p>
+    <nav aria-label="Footer"><a href="https://github.com/MrQuality">GitHub</a><a href="../../feed.xml">RSS feed</a><a href="../../#publications">Publications</a></nav>
+  </footer>
+</body>
+</html>

@@ -97,7 +97,9 @@ def build():
 
     slugs = set()
     publications = sorted(config["publications"], key=lambda item: item["published"], reverse=True)
-    for entry in publications:
+    drafts = config.get("drafts", [])
+    for entry in publications + drafts:
+        draft = entry in drafts
         slug = entry["slug"]
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or slug in slugs:
             raise ValueError(f"Invalid or duplicate publication slug: {slug}")
@@ -107,11 +109,16 @@ def build():
             raise ValueError("Source must stay inside this repository")
         source = source_path.read_text(encoding="utf-8")
         body, deck, toc, minutes = render_markdown(source)
-        published = date.fromisoformat(entry["published"])
-        pretty_date = f"{published.day} {published.strftime('%B %Y')}"
+        date_label = "<span>Draft</span>"
+        repository_link = ""
+        if not draft:
+            published = date.fromisoformat(entry["published"])
+            pretty_date = f"{published.day} {published.strftime('%B %Y')}"
+            date_label = f'<time datetime="{published}">{pretty_date}</time>'
+            repository_link = f'<a href="https://github.com/MrQuality/articles/tree/main/{slug}">Files on GitHub</a>'
         full_title = f'{entry["title"]}: {entry["subtitle"]}'
         comments = ""
-        if entry.get("discussion_url") or config.get("giscus"):
+        if not draft and (entry.get("discussion_url") or config.get("giscus")):
             comments = '<section class="comments" id="comments" aria-labelledby="comments-title"><h2 id="comments-title">Discussion</h2><p>Questions, counterexamples, and alternative designs are welcome. A GitHub account is needed to comment.</p>'
             if entry.get("discussion_url"):
                 comments += f'<p><a href="{escape(entry["discussion_url"], quote=True)}">Join the discussion on GitHub</a></p>'
@@ -125,22 +132,27 @@ def build():
         if entry.get("experiments"):
             resources = f'<a href="{escape(posixpath.relpath(entry["experiments"], slug), quote=True)}/">Experiments &amp; results</a>' + resources
         if entry.get("evidence"):
-            resources = f'<a href="{escape(posixpath.relpath(entry["evidence"], slug), quote=True)}/">Measurements &amp; notes</a>' + resources
+            evidence_link = posixpath.relpath(entry["evidence"], slug) + ("/index.html" if draft else "/")
+            resources = f'<a href="{escape(evidence_link, quote=True)}">Measurements &amp; notes</a>' + resources
         if comments:
             resources += '<a href="#comments">Discussion</a>'
         content = template("article", type=escape(entry["type"]), article_title=escape(entry["title"]), subtitle=escape(entry["subtitle"]), deck=escape(deck), resources=resources,
-                           published=entry["published"], date=pretty_date, minutes=minutes, slug=slug,
+                           date_label=date_label, repository_link=repository_link, minutes=minutes,
                            topics="".join(f"<li>{escape(topic)}</li>" for topic in entry["topics"]),
                            toc="".join(f'<li><a href="#{anchor}">{escape(title)}</a></li>' for anchor, title in toc), article_body=body, comments=comments)
-        structured = {"@context": "https://schema.org", "@type": "Article", "headline": full_title, "description": entry["description"], "author": {"@type": "Person", "name": "Nir Rozen", "url": f"{base}/about.html"}, "datePublished": entry["published"], "mainEntityOfPage": f"{base}/{slug}/", "image": f'{base}/{entry["cover"]}'}
-        extra = f'<meta name="giscus:backlink" content="{base}/{slug}/">' + '<script type="application/ld+json">' + json.dumps(structured, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+        extra = '<meta name="robots" content="noindex">'
+        if not draft:
+            structured = {"@context": "https://schema.org", "@type": "Article", "headline": full_title, "description": entry["description"], "author": {"@type": "Person", "name": "Nir Rozen", "url": f"{base}/about.html"}, "datePublished": entry["published"], "mainEntityOfPage": f"{base}/{slug}/", "image": f'{base}/{entry["cover"]}'}
+            extra = f'<meta name="giscus:backlink" content="{base}/{slug}/">' + '<script type="application/ld+json">' + json.dumps(structured, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
         output[f"{slug}/index.html"] = page(f"{full_title} | Nir Rozen", entry["description"], f"{slug}/", content, "../", "article-page", extra, cover=entry["cover"], asset_root="./" if entry.get("local_assets") else None)
         if entry.get("evidence"):
             evidence_dir = entry["evidence"].rstrip("/")
             notes = (ROOT / evidence_dir / "README.md").read_text(encoding="utf-8")
-            notes_html = MarkdownIt("commonmark").render(notes)
-            evidence_content = '<main id="main" class="wrap"><header class="article-header"><a class="back-link" href="../">' + escape(entry["title"]) + '</a><p class="eyebrow">Companion material</p></header><article class="prose experiments-prose">' + notes_html + '</article></main>'
-            output[f"{evidence_dir}/index.html"] = page(f'Measurement notes | {entry["title"]}', "Recorded results, provenance, and limits of the AndroGrid HTTP demonstration.", f"{evidence_dir}/", evidence_content, "../../", "experiments-page", cover=entry["cover"], asset_root="../" if entry.get("local_assets") else None)
+            notes_html = MarkdownIt("commonmark").enable("table").render(notes)
+            evidence_content = '<main id="main" class="wrap"><header class="article-header"><a class="back-link" href="' + ("../index.html" if draft else "../") + '">' + escape(entry["title"]) + '</a><p class="eyebrow">Companion material</p></header><article class="prose experiments-prose">' + notes_html + '</article></main>'
+            output[f"{evidence_dir}/index.html"] = page(f'Measurement notes | {entry["title"]}', entry.get("evidence_description", "Recorded results, provenance, and limits of the AndroGrid HTTP demonstration."), f"{evidence_dir}/", evidence_content, "../../", "experiments-page", cover=entry["cover"], asset_root="../" if entry.get("local_assets") else None)
+        if draft:
+            continue
         entry = dict(entry, minutes=minutes, pretty_date=pretty_date, full_title=full_title)
         entries.append(entry)
 

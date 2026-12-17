@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="250" viewBox="0 0 560 250" role="img" aria-labelledby="title">
+<title id="title">The host loses its link while the board remains connected to the switch</title>
+<rect width="560" height="250" fill="#f5f8f4"/>
+<g font-family="Arial, sans-serif" font-size="20" fill="#203b34" text-anchor="middle">
+<text x="177" y="40" fill="#a04321" font-size="18" font-weight="700">Unplugged</text>
+<text x="383" y="40" fill="#116653" font-size="18" font-weight="700">Link up</text>
+<path d="M104 87H158 M196 87H239" stroke="#a04321" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M169 79l16 16m0-16l-16 16" stroke="#a04321" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M321 87H456" stroke="#116653" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="345" cy="87" r="6" fill="#116653"/>
+<circle cx="422" cy="87" r="6" fill="#116653"/>
+<path d="M39 105V64h65v41z M39 105l-9 8h83l-9-8 M51 77l7 6-7 6m13 0h11" stroke="#203b34" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M239 72h82v32h-82z M249 84h9v9h-9z M267 84h9v9h-9z M285 84h9v9h-9z" stroke="#203b34" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="308" cy="88" r="6" fill="#116653"/>
+<path d="M456 59h68v56h-68z M472 75h23v23h-23z M507 71h6m-6 10h6m-6 10h6m-6 10h6" stroke="#203b34" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="150" fill="#203b34" font-size="20" font-weight="700">Host</text>
+<text x="280" y="150" fill="#203b34" font-size="20" font-weight="700">Switch</text>
+<text x="488" y="150" fill="#203b34" font-size="20" font-weight="700">Board</text>
+<rect x="18" y="174" width="524" height="56" rx="7" fill="#d9ede4"/>
+<text x="280" y="209" fill="#116653" font-size="20" font-weight="700">Board TCP state     ESTABLISHED</text>
+
+</g>
+</svg>

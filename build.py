@@ -4,6 +4,7 @@ Edit article Markdown, site.json, templates, or shared assets, then run this fil
 Generated HTML is committed so Pages can continue serving main's root directory.
 """
 import argparse
+from hashlib import sha256
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from html import escape
@@ -82,8 +83,12 @@ def build():
         analytics = f'<script data-goatcounter="{escape(endpoint, quote=True)}" async src="https://gc.zgo.at/count.js"></script>'
 
     def page(title, description, path, content, root="./", body_class="", extra_head="", cover=None, asset_root=None):
+        assets = root if asset_root is None else asset_root
+        page_dir = ROOT / posixpath.dirname(path)
+        css = page_dir / assets / "style.css"
+        css_version = sha256(css.read_text(encoding="utf-8").encode("utf-8")).hexdigest()[:12]
         return template("layout", title=escape(title), description=escape(description, quote=True),
-                        canonical=escape(f"{base}/{path}"), root=root, asset_root=root if asset_root is None else asset_root, body_class=body_class,
+                        canonical=escape(f"{base}/{path}"), root=root, asset_root=assets, css_version=css_version, body_class=body_class,
                         og_type="article" if body_class == "article-page" else "website",
                         social_image=f"{base}/{cover or 'generation-vii/figures/00-cover.png'}",
                         content=content, extra_head=extra_head + analytics,

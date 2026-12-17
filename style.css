@@ -197,7 +197,20 @@
   }
 }
 
-.profile-intro { margin-bottom:3rem; }
+.profile-intro { margin-bottom:3rem; display:flow-root; }
+.profile-intro .portrait {
+  float:right;
+  width:32%;
+  height:auto;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  object-position:center 42%;
+  margin:0 0 1rem 4%;
+  border-radius:8px;
+}
+@media (max-width:760px) {
+  .profile-intro .portrait { float:none; display:block; width:min(100%,320px); aspect-ratio:5/4; margin:0 0 1.5rem; }
+}
 .profile-intro h1 { margin-bottom:1.5rem; }
 .profile-intro p:last-child { max-width:55ch; font:1.25rem/1.55 var(--serif); }
 .recognition { border-left:3px solid var(--accent); padding:.5rem 1.2rem; margin:1rem 0 1.5rem; }
